@@ -1,17 +1,26 @@
-CC = gcc
+CC ?= cc
 
-CFLAGS = -Wall -Werror -std=c99 -pedantic -fsanitize=address
+CFLAGS ?= -O2
+WARNFLAGS := -std=c99 -Wall -Wextra -Wpedantic
+LDFLAGS ?=
 
-SRCS = quill.c
+BIN := quill
+SRC := quill.c
 
-OUT = quill
+.PHONY: all run debug clean
 
-all: $(OUT)
+all: $(BIN)
 
-$(OUT): $(SRCS) 
-	$(CC) $(CFLAGS) -o $(OUT) $(SRCS)
+$(BIN): $(SRC)
+	$(CC) $(WARNFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $<
 
-run: all 
-	./$(OUT)
+run: $(BIN)
+	./$(BIN)
 
-clean: rm -f $(OUT)
+# Development build with address and undefined-behaviour sanitizers.
+debug:
+	$(MAKE) clean
+	$(MAKE) CFLAGS="-O0 -g -fsanitize=address,undefined -fno-omit-frame-pointer" all
+
+clean:
+	rm -f $(BIN)

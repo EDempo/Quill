@@ -1,0 +1,8 @@
+# Compiled editor binary
+/quill
+
+# Object files and common build artefacts
+*.o
+*.obj
+*.exe
+*.dSYM/
